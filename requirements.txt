@@ -8,3 +8,4 @@ LSSTDESC.Coord
 pyyaml>=5.0
 skyproj
 matplotlib
+rustfits
