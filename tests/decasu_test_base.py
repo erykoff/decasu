@@ -55,8 +55,8 @@ class DecasuTestBase(unittest.TestCase):
                 metadata = m.metadata
 
                 # Check the metadata
-                self.assertTrue(metadata['WIDEMASK'])
-                self.assertEqual(metadata['WWIDTH'], expected_dict[em][1])
+                self.assertTrue(m.is_wide_mask_map)
+                self.assertEqual(m.wide_mask_width, expected_dict[em][1])
                 nccd = 0
                 nexp = 0
                 namp = 0
@@ -188,8 +188,8 @@ class DecasuTestBase(unittest.TestCase):
                 metadata = m.metadata
 
                 # Check the metadata
-                self.assertTrue(metadata['WIDEMASK'])
-                self.assertEqual(metadata['WWIDTH'], expected_dict[em][1])
+                self.assertTrue(m.is_wide_mask_map)
+                self.assertEqual(m.wide_mask_width, expected_dict[em][1])
                 nccd = 0
                 nexp = 0
                 namp = 0
