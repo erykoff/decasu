@@ -4,7 +4,6 @@ import healsparse
 import hpgeom as hpg
 import esutil
 import time
-from functools import lru_cache
 from astropy.time import Time
 
 import coord
@@ -19,6 +18,8 @@ from . import decasu_globals as dg
 os.environ['OPENBLAS_NUM_THREADS'] = '1'
 os.environ['MKL_NUM_THREADS'] = '1'
 os.environ['OMP_NUM_THREADS'] = '1'
+
+_corner_cache = {}
 
 
 class RegionMapper:
@@ -835,8 +836,13 @@ class RegionMapper:
         return mjds - np.floor(mjds)
 
 
-@lru_cache(maxsize=200)
 def _get_numpy_corners_from_detector(detector, amp_name):
+    key = (detector.getId(), amp_name)
+    try:
+        return _corner_cache[key]
+    except KeyError:
+        pass
+
     bbox = detector[amp_name].getBBox()
 
     x_coords = np.array([bbox.getBeginX(),
@@ -848,4 +854,5 @@ def _get_numpy_corners_from_detector(detector, amp_name):
                          bbox.getEndY(),
                          bbox.getBeginY()])
 
+    _corner_cache[key] = (x_coords, y_coords)
     return x_coords, y_coords
